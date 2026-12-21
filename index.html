@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ميزان">
+<title>ميزان | بناء الشخصية والعقلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F7F5;
+  --card: #FFFFFF;
+  --primary: #0E6B4B;
+  --primary-light: #E6F3EE;
+  --accent: #10B981;
+  --text: #16241E;
+  --muted: #64746E;
+  --border: #E0EAE5;
+  --danger: #DC2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); padding-bottom: 86px; line-height: 1.5; }
+.hidden { display: none !important; }
+
+/* Onboarding */
+#onboarding {
+  position: fixed; inset: 0; background: #fff; z-index: 1000;
+  padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto;
+}
+.onb-brand { text-align: center; margin-bottom: 24px; }
+.onb-brand h1 { color: var(--primary); font-size: 30px; font-weight: 800; }
+.onb-brand p { color: var(--muted); font-size: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+  border-radius: 12px; font-size: 14px; background: var(--bg); color: var(--text); outline: none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); background: #fff; }
+.btn {
+  width: 100%; padding: 13px; border: none; border-radius: 12px;
+  background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn-outline { background: var(--primary-light); color: var(--primary); }
+.btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; width: auto; }
+
+/* Header */
+header {
+  background: var(--primary); color: #fff; padding: 18px 18px 20px;
+  border-radius: 0 0 22px 22px; box-shadow: 0 4px 14px rgba(14,107,75,0.18);
+}
+header h2 { font-size: 20px; font-weight: 800; }
+header p { font-size: 13px; opacity: 0.9; margin-top: 2px; }
+
+/* Container & Cards */
+.container { padding: 16px; max-width: 600px; margin: 0 auto; }
+.card {
+  background: var(--card); border-radius: 16px; padding: 15px;
+  margin-bottom: 14px; border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.badge {
+  font-size: 11px; padding: 3px 9px; border-radius: 20px;
+  background: var(--primary-light); color: var(--primary); font-weight: 700;
+}
+
+/* Progress */
+.progress-wrap { background: var(--primary-light); height: 10px; border-radius: 20px; overflow: hidden; margin-top: 8px; }
+.progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+
+/* Habit Item */
+.habit-item {
+  display: flex; align-items: center; gap: 10px; padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.habit-item:last-child { border-bottom: none; padding-bottom: 0; }
+.check {
+  width: 24px; height: 24px; min-width: 24px; border-radius: 8px;
+  border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #fff; font-size: 14px; font-weight: 800;
+}
+.check.done { background: var(--primary); }
+.habit-text { flex: 1; font-size: 14px; font-weight: 600; }
+.habit-text.done { text-decoration: line-through; color: var(--muted); }
+.habit-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.del-btn { background: none; border: none; color: #b91c1c; font-size: 16px; cursor: pointer; padding: 4px; }
+
+/* Sunnah Card */
+.sunnah-box { background: linear-gradient(135deg, #0E6B4B, #138A62); color: #fff; border: none; }
+.sunnah-box .card-title { color: #fff; }
+.sunnah-text { font-size: 16px; font-weight: 700; margin: 10px 0 14px; text-align: center; }
+.sunnah-actions { display: flex; gap: 8px; }
+.sunnah-actions button { flex: 1; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 9px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.sunnah-actions button.done { background: #fff; color: var(--primary); }
+
+/* Tabs */
+.add-row { display: flex; gap: 8px; margin-top: 10px; }
+.add-row input { flex: 1; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13px; }
+
+/* Bottom Nav */
+nav {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 70px;
+  background: #fff; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; align-items: center; z-index: 900;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; flex: 1; height: 100%;
+}
+.nav-item span.icon { font-size: 20px; margin-bottom: 2px; }
+.nav-item.active { color: var(--primary); }
+
+/* Tasbeeh */
+.tasbeeh-box { text-align: center; padding: 14px; background: var(--primary-light); border-radius: 14px; }
+.tasbeeh-count { font-size: 42px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.tasbeeh-btn {
+  width: 110px; height: 110px; border-radius: 50%; border: none;
+  background: var(--primary); color: #fff; font-size: 18px; font-weight: 800;
+  margin: 12px auto; display: block; cursor: pointer; box-shadow: 0 6px 16px rgba(14,107,75,0.28);
+}
+.tasbeeh-btn:active { transform: scale(0.95); }
+
+/* Workout & Diet */
+.row-item { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.row-item:last-child { border-bottom: none; }
+.row-item strong { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<!-- Onboarding -->
+<div id="onboarding" class="hidden">
+  <div class="onb-brand">
+    <h1>ميزان</h1>
+    <p>نظامك اليومي لبناء عقلية المحارب والديني والنينجا</p>
+  </div>
+  <div class="form-group">
+    <label>ما اسمك؟</label>
+    <input type="text" id="in-name" placeholder="مثال: محمد">
+  </div>
+  <div class="form-group">
+    <label>هدفك الدراسي لهذا العام</label>
+    <input type="text" id="in-goal" value="معدل 19/20 بإذن الله">
+  </div>
+  <div class="form-group">
+    <label>أكبر تحدٍ تريد التغلب عليه؟</label>
+    <input type="text" id="in-challenge" placeholder="مثال: التسويف، قلة التركيز، الكسل...">
+  </div>
+  <div class="form-group">
+    <label>ما الركيزة التي تريد تقويتها أكثر؟</label>
+    <select id="in-focus">
+      <option value="العقلية الدينية والخلق">العقلية الدينية والخلق (الرسول ﷺ)</option>
+      <option value="عقلية المحارب">عقلية المحارب (حمزة رضي الله عنه)</option>
+      <option value="عقلية النينجا">عقلية النينجا (حبيب وإسلام)</option>
+    </select>
+  </div>
+  <button class="btn" onclick="saveOnboarding()">ابدأ رحلتك الآن</button>
+</div>
+
+<!-- Header -->
+<header>
+  <h2 id="hdr-title">مرحباً بك في ميزان</h2>
+  <p id="hdr-sub">الثبات على القليل يبني العظمة</p>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: HABITS -->
+  <section id="tab-habits">
+    <div class="card sunnah-box">
+      <div class="card-title">
+        <span>سُنة اليوم (<span id="sunnah-idx">1</span>/50)</span>
+        <span style="font-size:12px;opacity:0.9">على هدي الرسول ﷺ</span>
+      </div>
+      <div class="sunnah-text" id="sunnah-text">...</div>
+      <div class="sunnah-actions">
+        <button onclick="changeSunnah(-1)">السابقة</button>
+        <button id="sunnah-done-btn" onclick="toggleSunnahDone()">طبّقتها اليوم</button>
+        <button onclick="changeSunnah(1)">التالية</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>إنجاز اليوم</span>
+        <span class="badge" id="progress-label">0%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>عادات الدراسة (08:00 - 17:00)</span><span class="badge">هدف 19/20</span></div>
+      <div id="list-study"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>عادات القدوات (ديني • محارب • نينجا)</span></div>
+      <div id="list-habits"></div>
+      <div class="add-row">
+        <input type="text" id="new-habit" placeholder="أضف عادة جديدة...">
+        <button class="btn btn-sm" onclick="addHabit()">إضافة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FITNESS & DIET -->
+  <section id="tab-fitness" class="hidden">
+    <div class="card">
+      <div class="card-title"><span>بياناتك الجسدية</span><span class="badge">تضخيم نظيف</span></div>
+      <p style="font-size:13px;color:var(--muted)">العمر: <strong>16 سنة</strong> | الطول: <strong>158 سم</strong> | الوزن: <strong>50 كغ</strong><br>برنامج منزلي بدون معدات لبناء العضلات من الصفر.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>الجمعة: القوة والجزء العلوي</span><span class="badge">45 دقيقة</span></div>
+      <div class="row-item"><strong>إحماء (5 د):</strong> تدوير الأكتاف، قفز خفيف (Jumping Jacks).</div>
+      <div class="row-item"><strong>ضغط (Push-ups):</strong> 4 مجموعات × أقصى تكرار (أو على الركبتين كبداية).</div>
+      <div class="row-item"><strong>ضغط مرتفع (Incline Push-ups):</strong> على السرير/الكرسي — 3 × 10 تكرارات.</div>
+      <div class="row-item"><strong>تغطيس على الكرسي (Tricep Dips):</strong> 3 × 10 تكرارات.</div>
+      <div class="row-item"><strong>بلانك (Plank):</strong> 3 مجموعات × 30 إلى 45 ثانية.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>السبت: الأرجل، الظهر والبطن</span><span class="badge">45 دقيقة</span></div>
+      <div class="row-item"><strong>إحماء (5 د):</strong> مشي في المكان، تحريك الوركين والركب.</div>
+      <div class="row-item"><strong>سكوات (Squats):</strong> 4 مجموعات × 15 تكراراً (ببطء وتركيز).</div>
+      <div class="row-item"><strong>اندفاع (Lunges):</strong> 3 × 10 لكل رجل.</div>
+      <div class="row-item"><strong>رفع الحوض (Glute Bridge):</strong> 3 × 15 تكراراً.</div>
+      <div class="row-item"><strong>سوبرمان (Superman للظهر):</strong> 3 × 12 تكراراً مع ثبات ثانيتين.</div>
+      <div class="row-item"><strong>بطن (Crunches):</strong> 3 × 15 تكراراً.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>النظام الغذائي الاقتصادي جداً</span><span class="badge">لبناء العضلات</span></div>
+      <div class="row-item"><strong>الفطور (قبل 08:00):</strong> بيضتان + خبز + حليب أو تمر/شوفان.</div>
+      <div class="row-item"><strong>وجبة خفيفة (المدرسة):</strong> حبة موز أو تمر + حفنة فول سوداني/كاوكاو.</div>
+      <div class="row-item"><strong>الغداء:</strong> عدس أو حمص أو لوبيا + بطاطا أو أرز + خبز (بروتين نباتي اقتصادي قوي).</div>
+      <div class="row-item"><strong>بعد العصر / العودة (17:30):</strong> بيضة أو سردين معلب / دجاج (المتوفر) + بطاطا مسلوقة أو شوفان.</div>
+      <div class="row-item"><strong>العشاء:</strong> شوربة خضر أو حمص/أرز + كوب حليب قبل النوم.</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PERSONALITY -->
+  <section id="tab-personality" class="hidden">
+    <div class="card">
+      <div class="card-title"><span>ملفي الشخصي</span><button class="btn btn-outline btn-sm" onclick="editProfile()">تعديل</button></div>
+      <div class="row-item"><strong>الاسم:</strong> <span id="p-name">-</span></div>
+      <div class="row-item"><strong>الهدف الدراسي:</strong> <span id="p-goal">-</span></div>
+      <div class="row-item"><strong>أكبر تحدٍ:</strong> <span id="p-challenge">-</span></div>
+      <div class="row-item"><strong>التركيز الحالي:</strong> <span id="p-focus">-</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>المحاسبة المسائية (تُحفظ يومياً)</span></div>
+      <div class="form-group">
+        <label>1. أين التزمت اليوم؟ (العادة)</label>
+        <textarea id="j-habit" rows="2" placeholder="اكتب ما أنجزته اليوم..." oninput="saveJournal()"></textarea>
+      </div>
+      <div class="form-group">
+        <label>2. ما الفكرة أو الانفعال الذي سيطر عليّ؟ (العقلية)</label>
+        <textarea id="j-mind" rows="2" placeholder="كيف فكرت عند الضغط أو الغضب؟" oninput="saveJournal()"></textarea>
+      </div>
+      <div class="form-group">
+        <label>3. موقف تصرفت فيه بنضج أو تراجع؟ (الشخصية)</label>
+        <textarea id="j-char" rows="2" placeholder="درس اليوم لبناء شخصيتك..." oninput="saveJournal()"></textarea>
+      </div>
+      <p id="j-saved" style="font-size:12px;color:var(--primary);font-weight:700;text-align:left;"></p>
+    </div>
+  </section>
+
+  <!-- TAB 4: MINDSET & ATHKAR -->
+  <section id="tab-mindset" class="hidden">
+    <div class="card">
+      <div class="card-title"><span>ركائز العقلية الثلاث</span></div>
+      <div class="row-item"><strong>الديني (الرسول ﷺ):</strong> الصلاة في وقتها، صدق اللسان، غض البصر، وحسن الخلق.</div>
+      <div class="row-item"><strong>المحارب (حمزة رضي الله عنه):</strong> الثبات على الحق، التدريب بلا أعذار، وتحمل المشقة بصمت.</div>
+      <div class="row-item"><strong>النينجا (حبيب وإسلام):</strong> التواضع، العمل في الخفاء، والتحكم في رد الفعل (قاعدة 3 ثوانٍ قبل الرد).</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>الأذكار والأدعية اليومية</span></div>
+      <div class="row-item"><strong>الاستيقاظ:</strong> الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.</div>
+      <div class="row-item"><strong>الصباح والمساء:</strong> آية الكرسي (1×) • الإخلاص والمعوذتين (3×) • بسم الله الذي لا يضر مع اسمه شيء (3×).</div>
+      <div class="row-item"><strong>الصعود / النزول:</strong> الله أكبر عند الصعود، سبحان الله عند النزول.</div>
+      <div class="row-item"><strong>دعاء الثبات والقوة:</strong> يا مقلب القلوب ثبت قلبي على دينك • اللهم إني أعوذ بك من العجز والكسل والجبن والبخل.</div>
+      <div class="row-item"><strong>قبل النوم:</strong> باسمك اللهم أموت وأحيا (مع الوضوء ونفض السرير والنوم على الجنب الأيمن).</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>مسبحة / عدّاد التسبيح</span><button class="btn btn-outline btn-sm" onclick="resetTasbeeh()">تصفير</button></div>
+      <div class="tasbeeh-box">
+        <div class="tasbeeh-count" id="tasbeeh-count">0</div>
+        <button class="tasbeeh-btn" onclick="incTasbeeh()">سبّح</button>
+        <p style="font-size:12px;color:var(--muted)">سبحان الله • الحمد لله • الله أكبر • لا إله إلا الله</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bottom Navigation -->
+<nav>
+  <div class="nav-item active" onclick="switchTab('habits', this)"><span class="icon">✓</span><span>العادات</span></div>
+  <div class="nav-item" onclick="switchTab('fitness', this)"><span class="icon">💪</span><span>الرياضة</span></div>
+  <div class="nav-item" onclick="switchTab('personality', this)"><span class="icon">👤</span><span>الشخصية</span></div>
+  <div class="nav-item" onclick="switchTab('mindset', this)"><span class="icon">🧭</span><span>العقلية</span></div>
+</nav>
+
+<script>
+const SUNNAHS = [
+  "لا تتحدث في الحمام", "اذهب إلى النوم مبكراً", "استعمل السواك", "ابتسم ابتسامة رضا", "انشر الإسلام",
+  "قل خيراً أو اصمت", "ابدأ بلبس الحذاء باليمين أولاً", "التزم بقاعدة الثلث في الأكل", "عُد المريض", "اجلس عند الأكل والشرب",
+  "نم على جانبك الأيمن", "صم ثلاثة أيام من كل شهر", "سلّم على الأطفال", "لعق الأصابع بعد الأكل", "غض بصرك",
+  "كل بيدك اليمنى", "لا تنتقد الطعام", "لا تتحدث عن عيوب الآخرين", "صلِّ ركعتين عند الرجوع من السفر", "صلِّ السنن في البيت",
+  "لا تشرب الماء نفساً واحداً", "ادخل الحمام بقدمك اليسرى", "سلّم قبل دخول المنزل", "قل الله أكبر عند الصعود", "اطلب من الله كل ما تحتاجه",
+  "ادعُ الله في الثلث الأخير من الليل", "لا تأكل منفرداً", "كل بيدك اليمنى", "صلِّ صلاة الاستخارة", "احمد الله عند الاستيقاظ",
+  "توضأ في البيت", "اخرج من المسجد بقدمك اليسرى", "قل سبحان الله عند النزول", "ادعُ الله بأي لغة", "أكرم الضيف",
+  "ارفع ثوبك فوق الكعبين", "اقرأ جزءاً أو ورداً من القرآن يومياً", "عُد المرضى وارعَهم", "أدِّ الحقوق الخمسة للمسلم", "ادخل المسجد بقدمك اليمنى",
+  "انفض السرير قبل النوم", "ازرع شجرة", "توضأ قبل النوم", "ادعُ لأصدقائك وعائلتك", "أحسن معاملة الجار",
+  "تطيب وتنظف واستعد للقاء الله", "قل الدعاء عند النظر في المرآة", "كل التمر مع الخيار", "توضأ قبل النوم إذا كنت جنباً", "كل التمر مع الشمام"
+];
+
+const DEFAULT_STUDY = [
+  { id: 's1', text: 'النوم المبكر (قبل 22:30)', sub: 'للتركيز الصباحي وصلاة الفجر', done: false },
+  { id: 's2', text: 'مراجعة سريعة (45 د) بعد العودة 17:30', sub: 'أهم خطوة لمعدل 19/20', done: false },
+  { id: 's3', text: 'حل تمارين الفهم (الرياضيات/العلوم/الفيزياء)', sub: 'بدون هاتف أو تشتيت', done: false },
+  { id: 's4', text: 'تحضير الحقيبة ومراجعة دروس الغد', sub: 'راحة ذهنية صباحاً', done: false }
+];
+
+const DEFAULT_HABITS = [
+  { id: 'h1', text: 'الصلوات الخمس في وقتها + الفجر', sub: 'ديني • الرسول ﷺ', done: false },
+  { id: 'h2', text: 'ورد قرآن يومي + أذكار الصباح والمساء', sub: 'ديني • الرسول ﷺ', done: false },
+  { id: 'h3', text: 'تدريب أو مشي حازم بدون أعذار', sub: 'محارب • حمزة رضي الله عنه', done: false },
+  { id: 'h4', text: 'ضبط النفس والصمت عند الاستفزاز (3 ثوانٍ)', sub: 'نينجا • حبيب وإسلام', done: false }
+];
+
+let state = JSON.parse(localStorage.getItem('mizan_app_v1')) || {
+  profile: null,
+  sunnahIdx: 0,
+  sunnahDone: false,
+  study: DEFAULT_STUDY,
+  habits: DEFAULT_HABITS,
+  journal: { habit: '', mind: '', char: '' },
+  tasbeeh: 0
+};
+
+function save() { localStorage.setItem('mizan_app_v1', JSON.stringify(state)); }
+
+function init() {
+  if (!state.profile) {
+    document.getElementById('onboarding').classList.remove('hidden');
+  } else {
+    renderProfile();
+  }
+  renderSunnah();
+  renderLists();
+  renderJournal();
+  document.getElementById('tasbeeh-count').textContent = state.tasbeeh;
+}
+
+function saveOnboarding() {
+  const name = document.getElementById('in-name').value.trim() || 'بطل';
+  state.profile = {
+    name,
+    goal: document.getElementById('in-goal').value.trim() || 'معدل 19/20',
+    challenge: document.getElementById('in-challenge').value.trim() || 'التشتت والتسويف',
+    focus: document.getElementById('in-focus').value
+  };
+  save();
+  document.getElementById('onboarding').classList.add('hidden');
+  renderProfile();
+}
+
+function editProfile() {
+  if (state.profile) {
+    document.getElementById('in-name').value = state.profile.name;
+    document.getElementById('in-goal').value = state.profile.goal;
+    document.getElementById('in-challenge').value = state.profile.challenge;
+    document.getElementById('in-focus').value = state.profile.focus;
+  }
+  document.getElementById('onboarding').classList.remove('hidden');
+}
+
+function renderProfile() {
+  if (!state.profile) return;
+  document.getElementById('hdr-title').textContent = 'أهلاً يا ' + state.profile.name;
+  document.getElementById('hdr-sub').textContent = 'الهدف: ' + state.profile.goal;
+  document.getElementById('p-name').textContent = state.profile.name;
+  document.getElementById('p-goal').textContent = state.profile.goal;
+  document.getElementById('p-challenge').textContent = state.profile.challenge;
+  document.getElementById('p-focus').textContent = state.profile.focus;
+}
+
+function renderSunnah() {
+  document.getElementById('sunnah-idx').textContent = state.sunnahIdx + 1;
+  document.getElementById('sunnah-text').textContent = SUNNAHS[state.sunnahIdx];
+  const btn = document.getElementById('sunnah-done-btn');
+  btn.textContent = state.sunnahDone ? 'تم التطبيق ✓' : 'طبّقتها اليوم';
+  btn.classList.toggle('done', state.sunnahDone);
+}
+
+function changeSunnah(dir) {
+  state.sunnahIdx = (state.sunnahIdx + dir + SUNNAHS.length) % SUNNAHS.length;
+  state.sunnahDone = false;
+  save(); renderSunnah();
+}
+
+function toggleSunnahDone() {
+  state.sunnahDone = !state.sunnahDone;
+  save(); renderSunnah(); updateProgress();
+}
+
+function renderLists() {
+  const sWrap = document.getElementById('list-study');
+  sWrap.innerHTML = '';
+  state.study.forEach((item, i) => {
+    sWrap.innerHTML += `
+      <div class="habit-item">
+        <div class="check ${item.done ? 'done' : ''}" onclick="toggleItem('study', ${i})">${item.done ? '✓' : ''}</div>
+        <div class="habit-text ${item.done ? 'done' : ''}">${item.text}<span class="habit-sub">${item.sub}</span></div>
+      </div>`;
+  });
+
+  const hWrap = document.getElementById('list-habits');
+  hWrap.innerHTML = '';
+  state.habits.forEach((item, i) => {
+    hWrap.innerHTML += `
+      <div class="habit-item">
+        <div class="check ${item.done ? 'done' : ''}" onclick="toggleItem('habits', ${i})">${item.done ? '✓' : ''}</div>
+        <div class="habit-text ${item.done ? 'done' : ''}">${item.text}<span class="habit-sub">${item.sub || 'عادة يومية'}</span></div>
+        <button class="del-btn" onclick="delHabit(${i})">×</button>
+      </div>`;
+  });
+  updateProgress();
+}
+
+function toggleItem(type, idx) {
+  state[type][idx].done = !state[type][idx].done;
+  save(); renderLists();
+}
+
+function addHabit() {
+  const inp = document.getElementById('new-habit');
+  const val = inp.value.trim();
+  if (!val) return;
+  state.habits.push({ id: 'h' + Date.now(), text: val, sub: 'عادة مخصصة', done: false });
+  inp.value = '';
+  save(); renderLists();
+}
+
+function delHabit(idx) {
+  state.habits.splice(idx, 1);
+  save(); renderLists();
+}
+
+function updateProgress() {
+  const total = state.study.length + state.habits.length + 1;
+  const done = state.study.filter(x => x.done).length + state.habits.filter(x => x.done).length + (state.sunnahDone ? 1 : 0);
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '%';
+}
+
+function renderJournal() {
+  document.getElementById('j-habit').value = state.journal.habit || '';
+  document.getElementById('j-mind').value = state.journal.mind || '';
+  document.getElementById('j-char').value = state.journal.char || '';
+}
+
+function saveJournal() {
+  state.journal = {
+    habit: document.getElementById('j-habit').value,
+    mind: document.getElementById('j-mind').value,
+    char: document.getElementById('j-char').value
+  };
+  save();
+  document.getElementById('j-saved').textContent = 'تم الحفظ تلقائياً ✓';
+}
+
+function incTasbeeh() {
+  state.tasbeeh++;
+  save();
+  document.getElementById('tasbeeh-count').textContent = state.tasbeeh;
+}
+
+function resetTasbeeh() {
+  state.tasbeeh = 0;
+  save();
+  document.getElementById('tasbeeh-count').textContent = 0;
+}
+
+function switchTab(id, el) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('tab-' + id).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+init();
+</script>
+</body>
+</html>
